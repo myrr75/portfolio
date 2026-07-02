@@ -1,0 +1,9 @@
+node_modules/
+.next/
+.DS_Store
+*.tsbuildinfo
+.env*.local
+
+/media/
+criatex/node_modules/
+criatex/dist/
