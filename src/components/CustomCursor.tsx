@@ -25,9 +25,11 @@ export function CustomCursor() {
 
   useEffect(() => {
     // Only on fine pointers (mouse) and when motion is allowed
-    const finePointer = window.matchMedia('(pointer: fine)').matches
+    const canUseCustomCursor = window.matchMedia(
+      '(hover: hover) and (pointer: fine) and (min-width: 769px)'
+    ).matches
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (!finePointer || reduce) return
+    if (!canUseCustomCursor || reduce) return
 
     setEnabled(true)
     document.documentElement.classList.add('has-custom-cursor')

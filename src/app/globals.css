@@ -62,12 +62,14 @@ body {
   overflow-x: hidden;
 }
 
-/* Hide the system cursor once the custom one is live (desktop, motion on). */
-html.has-custom-cursor,
-html.has-custom-cursor a,
-html.has-custom-cursor button,
-html.has-custom-cursor [data-cursor] {
-  cursor: none;
+/* Hide the system cursor only on desktop with a fine pointer. */
+@media (hover: hover) and (pointer: fine) and (min-width: 769px) {
+  html.has-custom-cursor,
+  html.has-custom-cursor a,
+  html.has-custom-cursor button,
+  html.has-custom-cursor [data-cursor] {
+    cursor: none;
+  }
 }
 
 a,
